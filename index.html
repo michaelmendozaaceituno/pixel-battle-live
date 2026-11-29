@@ -63,8 +63,8 @@ let gokuCharacterRowId = null;
 let gokuFormSaveBusy = false;
 const GOKU_FORM_CONFIG = {
 base: {label:"Goku Base",level:1,src:"assets/characters/goku-base-animado.gif?v=1"},
-ssj: {label:"Super Saiyajin",level:15,src:"assets/characters/goku-ssj-preview.png?v=2"},
-ssj2: {label:"Super Saiyajin 2",level:30,src:"assets/characters/goku-ssj2-preview.png?v=2"}
+ssj: {label:"Super Saiyajin",level:15,src:"assets/characters/goku-ssj-preview.png?v=3"},
+ssj2: {label:"Super Saiyajin 2",level:30,src:"assets/characters/goku-ssj2-preview.png?v=3"}
 };
 function renderizarTransformacionesGoku(mensajeExtra="") {
 const estado=document.getElementById("gokuFormaEstado");
@@ -1216,12 +1216,12 @@ gokuImage.onerror=()=>console.error(
  "No se pudo cargar el sprite: assets/characters/goku-common-sprite.png"
 );
 const gokuSsjImage = new Image();
-gokuSsjImage.src="assets/characters/goku-ssj-sprite.png?v=1";
+gokuSsjImage.src="assets/characters/goku-ssj-sprite.png?v=3";
 gokuSsjImage.onerror=()=>console.error(
  "No se pudo cargar el sprite: assets/characters/goku-ssj-sprite.png"
 );
 const gokuSsj2Image = new Image();
-gokuSsj2Image.src="assets/characters/goku-ssj2-sprite.png?v=1";
+gokuSsj2Image.src="assets/characters/goku-ssj2-sprite.png?v=3";
 gokuSsj2Image.onerror=()=>console.error(
  "No se pudo cargar el sprite: assets/characters/goku-ssj2-sprite.png"
 );
@@ -1320,8 +1320,16 @@ if(spriteImage && spriteImage.complete && spriteImage.naturalWidth){
     sourceX=lucarioContentX+frame*frameW;
     sourceY=lucarioRows[row];
     sourceH=lucarioRows[row+1]-lucarioRows[row];
+  }else if(isGoku && gokuActiveForm!=="base"){
+    // Las nuevas formas SSJ/SSJ2 son retratos individuales, no hojas de sprites.
+    // Se dibuja la imagen completa; el aura del canvas aporta movimiento visual.
+    frameW=spriteImage.naturalWidth;
+    frameCount=1;
+    sourceX=0;
+    sourceY=0;
+    sourceH=spriteImage.naturalHeight;
   }else{
-    // Goku y Vegeta conservan sus recortes originales.
+    // Goku Base y Vegeta conservan sus recortes originales de hoja de sprites.
     frameW=spriteImage.naturalWidth/8;
     const uniformFrameH=spriteImage.naturalHeight/7;
     const rowEdges=isVegeta
