@@ -1,30 +1,40 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PIXEL BATTLE LIVE</title><style>*{box-sizing:border-box}.goku-form-preview{position:relative;width:min(100%,330px);height:190px;margin:0 auto 16px;overflow:hidden;border-radius:18px;border:1px solid rgba(112,220,255,.42);background:radial-gradient(ellipse at 50% 70%,rgba(22,111,255,.22),rgba(26,34,78,.42) 55%,rgba(8,13,35,.10) 82%);box-shadow:inset 0 0 28px rgba(56,189,248,.12),0 8px 22px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}.goku-form-aura{position:absolute;inset:12% 20% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(60,184,255,.26),rgba(91,65,255,.10) 48%,transparent 72%);filter:blur(13px);pointer-events:none}.goku-form-preview-image{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center center;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}.goku-form-preview-image[src*="goku-ssj-preview"]{filter:drop-shadow(0 0 12px rgba(255,207,65,.48))}.goku-form-preview-image[src*="goku-ssj2-preview"]{filter:drop-shadow(0 0 14px rgba(49,164,255,.62))}
-/* Evita que una hoja de sprites se muestre como imagen suelta dentro del panel de transformaciones. */
-#gokuTransformaciones > img{display:none!important}@media(max-width:380px){.goku-form-preview{height:190px;width:100%}}
-/* GOKU: marco de personaje + animación de reposo */
-.goku-profile-frame{position:relative;isolation:isolate;width:min(100%,360px);height:270px;margin:0 auto 14px;padding:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #ffd45b;border-radius:20px;background:radial-gradient(ellipse at 50% 72%,rgba(0,204,255,.36),rgba(5,30,86,.92) 62%,#07152f 100%);box-shadow:0 0 0 2px #6c3b08,0 0 14px rgba(255,194,54,.8),inset 0 0 22px rgba(42,198,255,.32)}
-.goku-profile-frame:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,239,157,.8);border-radius:13px;pointer-events:none;z-index:3}
-.goku-profile-aura{position:absolute;inset:12% 17% 3%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,rgba(56,218,255,.45),rgba(0,98,255,.18) 48%,transparent 73%);filter:blur(14px);animation:gokuAuraPulse 2.1s ease-in-out infinite}
-.goku-profile-frame #gokuRetratoPrincipal{position:relative;z-index:2;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain;object-position:center bottom;margin:0!important;border-radius:10px!important;image-rendering:pixelated;filter:drop-shadow(0 5px 7px rgba(0,0,0,.75));animation:gokuIdleFloat 2.8s ease-in-out infinite}
-.goku-attack-button{display:block;margin:0 auto 14px;padding:10px 20px;border:2px solid #8beaff;border-radius:12px;background:linear-gradient(100deg,#0758c9,#12bfe8);box-shadow:0 0 12px rgba(38,190,255,.38);font-weight:900;letter-spacing:.5px}
-.goku-attack-button:active{transform:scale(.96)}
-.goku-form-preview-image{animation:gokuIdleFloat 2.8s ease-in-out infinite}
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PIXEL BATTLE LIVE</title><style>*{box-sizing:border-box}.goku-interactive-stage{width:min(100%,390px);margin:0 auto 12px;padding:10px 12px 6px;border:2px solid #ffd45b;border-radius:20px;background:radial-gradient(ellipse at 50% 75%,rgba(0,204,255,.25),rgba(5,30,86,.92) 62%,#07152f 100%);box-shadow:0 0 0 2px #6c3b08,0 0 14px rgba(255,194,54,.55),inset 0 0 22px rgba(42,198,255,.25)}
+.goku-dialogue{position:relative;z-index:4;width:fit-content;max-width:95%;min-height:42px;margin:0 auto 6px;padding:10px 15px;border:2px solid #9beaff;border-radius:15px;background:linear-gradient(145deg,#f8fcff,#dceeff);color:#142447;font-size:14px;font-weight:800;line-height:1.35;box-shadow:0 4px 12px #0005}
+.goku-dialogue:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#dceeff;border-right:2px solid #9beaff;border-bottom:2px solid #9beaff;transform:translateX(-50%) rotate(45deg)}
+.goku-touch-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:245px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.goku-touch-stage:active{transform:scale(.985)}
+.goku-touch-stage .goku-profile-aura{position:absolute;inset:12% 17% 10%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,rgba(56,218,255,.45),rgba(0,98,255,.18) 48%,transparent 73%);filter:blur(14px);animation:gokuAuraPulse 2.1s ease-in-out infinite}
+#gokuRetratoPrincipal{position:relative;z-index:2;display:block;width:100%;height:210px;max-width:300px;object-fit:contain;object-position:center bottom;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 5px 8px rgba(0,0,0,.75));animation:gokuIdleFloat 2.8s ease-in-out infinite}
+.goku-touch-hint{position:relative;z-index:3;margin-top:-2px;color:#9ceeff;font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px #001}
 @keyframes gokuIdleFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 @keyframes gokuAuraPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.goku-profile-aura,.goku-profile-frame #gokuRetratoPrincipal,.goku-form-preview-image{animation:none!important}}
-
+@media(max-width:380px){.goku-touch-stage{height:220px}#gokuRetratoPrincipal{height:190px}}
+@media(prefers-reduced-motion:reduce){.goku-touch-stage .goku-profile-aura,#gokuRetratoPrincipal{animation:none!important}}
 body{margin:0;font-family:Arial,sans-serif;color:white;background:linear-gradient(145deg,#100b30,#17134b,#071d35);min-height:100vh;}.character-card{position:relative;width:100%;max-width:340px;margin:20px auto;padding:18px;border-radius:20px;background:linear-gradient(145deg,#172c55,#10152f);border:2px solid #d9a832;box-shadow:0 0 18px rgba(255,190,45,.25);text-align:center;overflow:hidden;}.character-card h3{color:#ffd76a;font-size:25px;margin:12px 0 5px;font-weight:900;}.character-sprite-container{width:100%;height:260px;display:flex;justify-content:center;align-items:center;}.character-sprite{display:block;width:160px;height:220px;max-width:100%;object-fit:contain;image-rendering:pixelated;overflow:visible;flex-shrink:0;}.character-rarity{display:inline-block;padding:6px 18px;margin-top:8px;border-radius:20px;background:linear-gradient(90deg,#168d50,#27c879);color:white;font-size:12px;font-weight:bold;letter-spacing:1px;}.character-franchise{color:#b9c9ed;font-size:13px;margin-top:5px;}.pokebola-animada{animation:captura 2s ease-in-out infinite;transform-origin:center;filter:drop-shadow(0 0 12px #ff304b);}@keyframes captura{0%,100%{transform:rotate(0deg) scale(1)}15%{transform:rotate(-20deg) scale(1.08)}30%{transform:rotate(20deg) scale(1.08)}45%{transform:rotate(-18deg)}60%{transform:rotate(18deg)}75%{transform:rotate(0deg) scale(1.12)}}header{padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;}.logo-link{display:flex;align-items:center;flex:0 1 auto;text-decoration:none;line-height:0;}.logo-image{display:block;width:190px;max-width:42vw;height:auto;object-fit:contain;filter:drop-shadow(0 0 10px rgba(54,223,255,.28));}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px}.hero{text-align:center;padding:75px 20px 40px}.hero-spacer{height:24px}.hero h1{font-size:clamp(38px,9vw,65px);margin:10px 0;text-shadow:0 0 25px #36dfff;}.hero h1 span{color:#ff58ce}.hero p{color:#c9c6e9;line-height:1.7}.button{display:inline-block;padding:14px 25px;border-radius:12px;background:linear-gradient(90deg,#19d8ed,#9b55ff);color:white;font-weight:bold;text-decoration:none;margin:12px 5px;border:0;}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:20px;max-width:900px;margin:auto;}.card{background:#ffffff10;border:1px solid #ffffff25;border-radius:18px;padding:25px 12px;text-align:center;}.card .emoji{font-size:38px}.card h3{color:#54eaff}button{cursor:pointer;padding:12px 18px;margin:5px;border:0;border-radius:12px;color:white;font-weight:bold;background:linear-gradient(90deg,#19aeca,#7950d9);}button:disabled{opacity:.55;cursor:not-allowed}input{border:1px solid #ffffff40;border-radius:9px;background:#fff;color:#17172b;font-size:15px;}.panel{max-width:450px;margin:30px auto;padding:22px;background:linear-gradient(145deg,#17172b,#292052);border:2px solid #36dfff;border-radius:20px;color:white;text-align:center;width:calc(100% - 28px);}footer{text-align:center;padding:35px;color:#aaa;font-size:12px}.arena-panel{width:min(1100px,calc(100% - 24px));margin:28px auto;padding:16px;background:linear-gradient(145deg,#101d3c,#1c2451);border:2px solid #36dfff;border-radius:20px;box-shadow:0 0 25px #36dfff22;}.arena-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.arena-top h2{color:#65eaff}.arena-help{color:#c8d8f5;font-size:13px;line-height:1.6;}.arena-viewport{position:relative;width:100%;height:min(65vh,560px);min-height:320px;overflow:hidden;border:2px solid #6deaff;border-radius:14px;background:#315d3c;}#arenaCanvas{display:block;width:100%;height:100%;}.arena-hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0;color:#ffe27a;font-weight:bold;}.arena-bar{height:10px;background:#ffffff25;border-radius:20px;overflow:hidden;}.arena-bar-fill{height:100%;background:linear-gradient(90deg,#35e879,#ffe34d);transition:width .2s;}.arena-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:#d5e5ff;font-size:12px;margin-top:12px;}@media(max-width:480px){header{justify-content:center;padding:10px 14px}.logo-image{width:155px;max-width:48vw}nav{justify-content:center}.hero{padding-top:55px}.arena-panel{padding:11px}.arena-viewport{height:55vh;min-height:300px}}</style></head><body><header><a class="logo-link" href="#inicio" aria-label="PIXEL BATTLE LIVE - Inicio"><img class="logo-image" src="assets/pixel-battle-live-logo.png" alt="PIXEL BATTLE LIVE - Dragon Ball y Pokémon"></a><nav><a href="#inicio">Inicio</a><a href="#juego">Jugar</a><a href="#arena">Arena</a><a href="#login" onclick="mostrarLogin();return false;">Entrar</a><a href="#registro" onclick="mostrarRegistro();return false;">Registrar</a></nav></header><main id="inicio"><section class="hero"><div class="hero-spacer" aria-hidden="true"></div><p>
 ¡Tu aventura comienza aquí!<br>
 Crea tu identidad, sube de nivel y demuestra quién es el mejor jugador.
 </p><a class="button" href="#juego">COMENZAR AVENTURA</a></section><section class="cards" id="juego"><div class="card"><div class="emoji">👤</div><h3>JUGADORES</h3><p>Crea tu perfil gamer.</p></div><div class="card"><div class="emoji">⭐</div><h3>EXPERIENCIA</h3><p>Consigue XP y sube niveles.</p></div><div class="card"><div class="emoji">🪙</div><h3>MONEDAS</h3><p>Prepara tus recompensas.</p></div><div class="card"><div class="emoji">🏆</div><h3>LOGROS</h3><p>Demuestra tus habilidades.</p></div></section></main><section id="arena" class="arena-panel"><div class="arena-top"><h2>⚔️ ARENA BATTLE ROYALE</h2><span class="character-rarity">MODO AUTOMÁTICO</span></div><p class="arena-help">
 Los personajes se desplazan, buscan rivales y combaten automáticamente.
 ¡El último sobreviviente será el ganador!
-</p><div class="arena-viewport"><canvas id="arenaCanvas" aria-label="Arena automática de combate"></canvas></div><div class="arena-hud"><span id="arenaEstado">Preparando combate...</span><span>👥 Vivos: <b id="arenaVivos">8</b></span><span>💀 Eliminados: <b id="arenaEliminados">0</b></span></div><div class="arena-bar"><div id="arenaProgreso" class="arena-bar-fill" style="width:100%"></div></div><div class="arena-legend"><span>🟢 Personaje con vida</span><span>⚡ Ataque automático</span><span>🏆 Último sobreviviente</span></div></section><section id="perfilJugador" class="panel" style="display:none"><h2>🎮 MI PERFIL GAMER</h2><div style="font-size:55px">👾</div><h3 id="perfilNombre">Jugador</h3><p>🏆 Nivel: <span id="perfilNivel">1</span></p><p>⭐ Experiencia: <span id="perfilXP">0</span> XP</p><p>🪙 Monedas: <span id="perfilMonedas">100</span></p><p>⚔️ Victorias: <span id="perfilVictorias">0</span></p><p>💀 Derrotas: <span id="perfilDerrotas">0</span></p><div id="panelPersonaje" style="display:none;text-align:center;margin:20px auto"><img
-id="gokuRetratoPrincipal"
-src="assets/characters/goku-base-preview.png?v=2"
-alt="Mi primer personaje: Goku"
-style="display:block;width:100%;max-width:360px;height:230px;object-fit:contain;object-position:center;margin:0 auto 14px;border-radius:18px;image-rendering:pixelated;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))"
-><div id="gokuTransformaciones" style="margin:18px auto 0;padding:16px;background:linear-gradient(145deg,#111d3c,#25194b);border:1px solid #e5b83f;border-radius:16px;max-width:390px"><h3 style="color:#ffd76a;margin:0 0 8px">🐉 TRANSFORMACIONES DE GOKU</h3><p id="gokuFormaEstado" style="color:#dbeafe;font-size:13px;margin:6px 0 12px">Consultando tus transformaciones...</p><div id="gokuFormaPreviewMarco" class="goku-form-preview"><div class="goku-form-aura"></div><img id="gokuFormaPreview" class="goku-form-preview-image" src="assets/characters/goku-base-preview.png?v=2" alt="Vista previa de Goku"></div></div><div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap"><button id="botonGokuBase" onclick="seleccionarTransformacionGoku('base')" type="button">BASE</button><button id="botonGokuSSJ" onclick="seleccionarTransformacionGoku('ssj')" type="button" disabled>SUPER SAIYAJIN · NIVEL 15</button><button id="botonGokuSSJ2" onclick="seleccionarTransformacionGoku('ssj2')" type="button" disabled>SUPER SAIYAJIN 2 · NIVEL 30</button></div><p style="font-size:11px;color:#aebbd8;margin:12px 0 0">Las formas se desbloquean con el nivel propio de Goku y se guardan en Supabase.</p></div></div><div id="panelTapTap" style="margin-top:25px;padding:20px;background:linear-gradient(145deg,#102c48,#182052);border:2px solid #36dfff;border-radius:18px"><h2 style="color:#50eaff">👆 TAP TAP BATTLE</h2><p>¡Toca para conseguir Cápsulas del Poder!</p><div style="font-size:55px;margin:15px">⚡</div><h2 style="color:#ffd700"><span id="contadorTap">0</span> / 200
+</p><div class="arena-viewport"><canvas id="arenaCanvas" aria-label="Arena automática de combate"></canvas></div><div class="arena-hud"><span id="arenaEstado">Preparando combate...</span><span>👥 Vivos: <b id="arenaVivos">8</b></span><span>💀 Eliminados: <b id="arenaEliminados">0</b></span></div><div class="arena-bar"><div id="arenaProgreso" class="arena-bar-fill" style="width:100%"></div></div><div class="arena-legend"><span>🟢 Personaje con vida</span><span>⚡ Ataque automático</span><span>🏆 Último sobreviviente</span></div></section><section id="perfilJugador" class="panel" style="display:none"><h2>🎮 MI PERFIL GAMER</h2><div style="font-size:55px">👾</div><h3 id="perfilNombre">Jugador</h3><p>🏆 Nivel: <span id="perfilNivel">1</span></p><p>⭐ Experiencia: <span id="perfilXP">0</span> XP</p><p>🪙 Monedas: <span id="perfilMonedas">100</span></p><p>⚔️ Victorias: <span id="perfilVictorias">0</span></p><p>💀 Derrotas: <span id="perfilDerrotas">0</span></p><div id="panelPersonaje" style="display:none;text-align:center;margin:20px auto">
+<div class="goku-interactive-stage">
+  <div id="gokuDialogo" class="goku-dialogue" role="status" aria-live="polite">¡Hola! Soy Goku. ¿Listo para entrenar?</div>
+  <button id="gokuToque" class="goku-touch-stage" type="button" onclick="interactuarConGoku()" aria-label="Hablar con Goku">
+    <span class="goku-profile-aura" aria-hidden="true"></span>
+    <img id="gokuRetratoPrincipal" src="assets/characters/goku-base-animado.gif?v=1" alt="Goku, toca para hablar" />
+    <span class="goku-touch-hint">✦ TOCA A GOKU ✦</span>
+  </button>
+</div>
+<div id="gokuTransformaciones" style="margin:12px auto 0;padding:16px;background:linear-gradient(145deg,#111d3c,#25194b);border:1px solid #e5b83f;border-radius:16px;max-width:390px">
+  <h3 style="color:#ffd76a;margin:0 0 8px">🐉 TRANSFORMACIONES DE GOKU</h3>
+  <p id="gokuFormaEstado" style="color:#dbeafe;font-size:13px;margin:6px 0 12px">Consultando tus transformaciones...</p>
+  <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap">
+    <button id="botonGokuBase" onclick="seleccionarTransformacionGoku('base')" type="button">BASE</button>
+    <button id="botonGokuSSJ" onclick="seleccionarTransformacionGoku('ssj')" type="button" disabled>SUPER SAIYAJIN · NIVEL 15</button>
+    <button id="botonGokuSSJ2" onclick="seleccionarTransformacionGoku('ssj2')" type="button" disabled>SUPER SAIYAJIN 2 · NIVEL 30</button>
+  </div>
+  <p style="font-size:11px;color:#aebbd8;margin:12px 0 0">Las formas se desbloquean con el nivel propio de Goku y se guardan en Supabase.</p>
+</div></div><div id="panelTapTap" style="margin-top:25px;padding:20px;background:linear-gradient(145deg,#102c48,#182052);border:2px solid #36dfff;border-radius:18px"><h2 style="color:#50eaff">👆 TAP TAP BATTLE</h2><p>¡Toca para conseguir Cápsulas del Poder!</p><div style="font-size:55px;margin:15px">⚡</div><h2 style="color:#ffd700"><span id="contadorTap">0</span> / 200
 </h2><div style="height:12px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:15px 0"><div id="barraTap" style="height:100%;width:0%;background:linear-gradient(90deg,#36dfff,#a855f7);transition:width .15s"></div></div><button id="botonTap" onclick="registrarToque()" style="padding:18px 35px;font-size:20px">
 ⚡ ¡TOCAR!
 </button><p id="mensajeTap" style="color:#c9c6e9">
@@ -58,18 +68,13 @@ ssj2: {label:"Super Saiyajin 2",level:30,src:"assets/characters/goku-ssj2-previe
 };
 function renderizarTransformacionesGoku(mensajeExtra="") {
 const estado=document.getElementById("gokuFormaEstado");
-const preview=document.getElementById("gokuFormaPreview");
 const retrato=document.getElementById("gokuRetratoPrincipal");
-if(!estado || !preview || !retrato) return;
+if(!estado || !retrato) return;
 const labels={base:"BASE",ssj:"SUPER SAIYAJIN",ssj2:"SUPER SAIYAJIN 2"};
 estado.textContent=(labels[gokuActiveForm]||"BASE")+" · Nivel de Goku: "+gokuCharacterLevel+(mensajeExtra?" · "+mensajeExtra:"");
 const config=GOKU_FORM_CONFIG[gokuActiveForm]||GOKU_FORM_CONFIG.base;
-// Ambas vistas usan el mismo retrato de la forma activa: el retrato grande
-// y la vista previa nunca quedan mostrando transformaciones diferentes.
-if(preview.getAttribute("src")!==config.src) preview.src=config.src;
 if(retrato.getAttribute("src")!==config.src) retrato.src=config.src;
-preview.alt="Vista previa: "+config.label;
-retrato.alt="Mi personaje: "+config.label;
+retrato.alt="Goku en forma "+config.label+". Toca para hablar con él.";
 for(const [form,id] of [["base","botonGokuBase"],["ssj","botonGokuSSJ"],["ssj2","botonGokuSSJ2"]]){
 const button=document.getElementById(id);
 if(!button) continue;
@@ -81,15 +86,46 @@ button.setAttribute("aria-pressed",String(form===gokuActiveForm));
 }
 }
 let gokuAttackTimeout=null;
+let gokuDialogueIndex=0;
+let gokuLastSpeechAt=0;
+const GOKU_DIALOGUES={
+base:["¡Hola! Soy Goku. ¿Listo para entrenar?","¡Nunca dejo de hacerme más fuerte!","¡Vamos! ¡Demos una buena batalla!","¡Qué bueno verte! ¿Entrenamos?","¡Mi poder sigue creciendo!"],
+ssj:["¡Este es el poder de un Super Saiyajin!","¡Ahora sí, la batalla se pone interesante!","¡No pienso rendirme!"],
+ssj2:["¡Siente el poder del Super Saiyajin 2!","¡Mi energía está al máximo!","¡Vamos con todo! ¡Kamehameha!" ]
+};
+function hablarComoGoku(frase){
+const burbuja=document.getElementById("gokuDialogo");
+if(burbuja) burbuja.textContent=frase;
+if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined") return;
+try{
+window.speechSynthesis.cancel();
+const voz=new SpeechSynthesisUtterance(frase);
+voz.lang="es-MX";
+voz.rate=1.02;
+voz.pitch=gokuActiveForm==="ssj2"?0.88:0.96;
+voz.volume=1;
+const voces=window.speechSynthesis.getVoices();
+const vozEspanol=voces.find(v=>/^es(-|_)(MX|US)/i.test(v.lang))||voces.find(v=>/^es/i.test(v.lang));
+if(vozEspanol) voz.voice=vozEspanol;
+window.speechSynthesis.speak(voz);
+}catch(error){console.warn("La voz del navegador no está disponible:",error);}
+}
+function interactuarConGoku(){
+const lista=GOKU_DIALOGUES[gokuActiveForm]||GOKU_DIALOGUES.base;
+const frase=lista[gokuDialogueIndex%lista.length];
+gokuDialogueIndex++;
+hablarComoGoku(frase);
+}
 function reproducirAtaqueGoku(){
 const retrato=document.getElementById("gokuRetratoPrincipal");
 if(!retrato || gokuAttackTimeout) return;
 const config=GOKU_FORM_CONFIG[gokuActiveForm]||GOKU_FORM_CONFIG.base;
 retrato.src="assets/characters/goku-ataque.gif?v=1";
 retrato.alt="Goku ejecutando un ataque de energía";
+hablarComoGoku(gokuActiveForm==="base"?"¡Kamehameha!":gokuActiveForm==="ssj"?"¡Kamehameha, con todo mi poder!":"¡Kamehameha definitivo!");
 gokuAttackTimeout=setTimeout(()=>{
 retrato.src=config.src;
-retrato.alt="Mi personaje: "+config.label;
+retrato.alt="Goku en forma "+config.label;
 gokuAttackTimeout=null;
 },1750);
 }
@@ -160,6 +196,7 @@ return;
 }
 gokuActiveForm=form;
 renderizarTransformacionesGoku("Transformación guardada");
+hablarComoGoku(form==="base"?"Volvemos a la forma base.":form==="ssj"?"¡Esta es mi transformación Super Saiyajin!":"¡Este es el poder del Super Saiyajin 2!");
 }
 let tapConfirmados = 0;
 let tapPendientes = 0;
@@ -1588,3 +1625,4 @@ cancelAnimationFrame(animationFrame);
 })();
 </script>
 </body></html>
+
