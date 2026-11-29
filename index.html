@@ -19,7 +19,7 @@ Los personajes se desplazan, buscan rivales y combaten automáticamente.
 </p><div class="arena-viewport"><canvas id="arenaCanvas" aria-label="Arena automática de combate"></canvas></div><div class="arena-hud"><span id="arenaEstado">Preparando combate...</span><span>👥 Vivos: <b id="arenaVivos">8</b></span><span>💀 Eliminados: <b id="arenaEliminados">0</b></span></div><div class="arena-bar"><div id="arenaProgreso" class="arena-bar-fill" style="width:100%"></div></div><div class="arena-legend"><span>🟢 Personaje con vida</span><span>⚡ Ataque automático</span><span>🏆 Último sobreviviente</span></div></section><section id="perfilJugador" class="panel" style="display:none"><h2>🎮 MI PERFIL GAMER</h2><div style="font-size:55px">👾</div><h3 id="perfilNombre">Jugador</h3><p>🏆 Nivel: <span id="perfilNivel">1</span></p><p>⭐ Experiencia: <span id="perfilXP">0</span> XP</p><p>🪙 Monedas: <span id="perfilMonedas">100</span></p><p>⚔️ Victorias: <span id="perfilVictorias">0</span></p><p>💀 Derrotas: <span id="perfilDerrotas">0</span></p><div id="panelPersonaje" style="display:none;text-align:center;margin:20px auto">
 <div class="goku-interactive-stage">
   <div id="gokuDialogo" class="goku-dialogue" role="status" aria-live="polite">¡Hola! Soy Goku. ¿Listo para entrenar?</div>
-  <button id="gokuToque" class="goku-touch-stage" type="button" onclick="interactuarConGoku()" aria-label="Hablar con Goku">
+  <button id="gokuToque" class="goku-touch-stage" type="button" onclick="interactuarConGoku()" aria-label="Mostrar un diálogo de Goku">
     <span class="goku-profile-aura" aria-hidden="true"></span>
     <img id="gokuRetratoPrincipal" src="assets/characters/goku-base-animado.gif?v=1" alt="Goku, toca para hablar" />
     <span class="goku-touch-hint">✦ TOCA A GOKU ✦</span>
@@ -63,18 +63,19 @@ let gokuCharacterRowId = null;
 let gokuFormSaveBusy = false;
 const GOKU_FORM_CONFIG = {
 base: {label:"Goku Base",level:1,src:"assets/characters/goku-base-animado.gif?v=1"},
-ssj: {label:"Super Saiyajin",level:15,src:"assets/characters/goku-ssj1.png?v=3"},
-ssj2: {label:"Super Saiyajin 2",level:30,src:"assets/characters/goku-ssj2.png?v=3"}
+ssj: {label:"Super Saiyajin",level:15,src:"assets/characters/goku-ssj1.png?v=4"},
+ssj2: {label:"Super Saiyajin 2",level:30,src:"assets/characters/goku-ssj2.png?v=4"}
 };
 function renderizarTransformacionesGoku(mensajeExtra="") {
 const estado=document.getElementById("gokuFormaEstado");
 const retrato=document.getElementById("gokuRetratoPrincipal");
 if(!estado || !retrato) return;
 const labels={base:"BASE",ssj:"SUPER SAIYAJIN",ssj2:"SUPER SAIYAJIN 2"};
-estado.textContent=(labels[gokuActiveForm]||"BASE")+" · Nivel de Goku: "+gokuCharacterLevel+(mensajeExtra?" · "+mensajeExtra:"");
+const siguiente=gokuCharacterLevel<15?" · Super Saiyajin se desbloquea en nivel 15":gokuCharacterLevel<30?" · Super Saiyajin 2 se desbloquea en nivel 30":" · Todas las formas disponibles";
+estado.textContent=(labels[gokuActiveForm]||"BASE")+" · Nivel de Goku: "+gokuCharacterLevel+(mensajeExtra?" · "+mensajeExtra:siguiente);
 const config=GOKU_FORM_CONFIG[gokuActiveForm]||GOKU_FORM_CONFIG.base;
 if(retrato.getAttribute("src")!==config.src) retrato.src=config.src;
-retrato.alt="Goku en forma "+config.label+". Toca para hablar con él.";
+retrato.alt="Goku en forma "+config.label;
 for(const [form,id] of [["base","botonGokuBase"],["ssj","botonGokuSSJ"],["ssj2","botonGokuSSJ2"]]){
 const button=document.getElementById(id);
 if(!button) continue;
@@ -87,29 +88,18 @@ button.setAttribute("aria-pressed",String(form===gokuActiveForm));
 }
 let gokuAttackTimeout=null;
 let gokuDialogueIndex=0;
-let gokuLastSpeechAt=0;
+
 const GOKU_DIALOGUES={
 base:["¡Hola! Soy Goku. ¿Listo para entrenar?","¡Nunca dejo de hacerme más fuerte!","¡Vamos! ¡Demos una buena batalla!","¡Qué bueno verte! ¿Entrenamos?","¡Mi poder sigue creciendo!"],
 ssj:["¡Este es el poder de un Super Saiyajin!","¡Ahora sí, la batalla se pone interesante!","¡No pienso rendirme!"],
 ssj2:["¡Siente el poder del Super Saiyajin 2!","¡Mi energía está al máximo!","¡Vamos con todo! ¡Kamehameha!" ]
 };
 function hablarComoGoku(frase){
+// Goku muestra sus frases en pantalla, sin reproducir voz.
 const burbuja=document.getElementById("gokuDialogo");
 if(burbuja) burbuja.textContent=frase;
-if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined") return;
-try{
-window.speechSynthesis.cancel();
-const voz=new SpeechSynthesisUtterance(frase);
-voz.lang="es-MX";
-voz.rate=1.02;
-voz.pitch=gokuActiveForm==="ssj2"?0.88:0.96;
-voz.volume=1;
-const voces=window.speechSynthesis.getVoices();
-const vozEspanol=voces.find(v=>/^es(-|_)(MX|US)/i.test(v.lang))||voces.find(v=>/^es/i.test(v.lang));
-if(vozEspanol) voz.voice=vozEspanol;
-window.speechSynthesis.speak(voz);
-}catch(error){console.warn("La voz del navegador no está disponible:",error);}
 }
+
 function interactuarConGoku(){
 const lista=GOKU_DIALOGUES[gokuActiveForm]||GOKU_DIALOGUES.base;
 const frase=lista[gokuDialogueIndex%lista.length];
