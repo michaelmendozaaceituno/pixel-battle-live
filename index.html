@@ -3,6 +3,17 @@
 .goku-dialogue:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#dceeff;border-right:2px solid #9beaff;border-bottom:2px solid #9beaff;transform:translateX(-50%) rotate(45deg)}
 .goku-touch-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:245px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;overflow:hidden;cursor:pointer;touch-action:manipulation}
 .goku-touch-stage:active{transform:scale(.985)}
+/* Secuencia visual de transformación: aura, energía y destello */
+.goku-touch-stage.transformando{isolation:isolate}
+.goku-touch-stage.transformando .goku-profile-aura{background:radial-gradient(ellipse,rgba(255,244,150,.95),rgba(255,177,30,.72) 42%,rgba(255,93,0,.22) 68%,transparent 78%);filter:blur(19px);animation:gokuPowerAura .95s ease-in-out infinite;}
+.goku-touch-stage.transformando #gokuRetratoPrincipal{animation:gokuPowerRise .9s ease-in-out both;filter:drop-shadow(0 0 12px #ffd84a) drop-shadow(0 0 25px #ff9d00);}
+.goku-transform-flash{position:absolute;inset:-20%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,255,230,.98) 0%,rgba(255,224,100,.82) 22%,rgba(255,160,20,.38) 48%,transparent 72%);mix-blend-mode:screen;}
+.goku-touch-stage.transformando .goku-transform-flash{animation:gokuTransformFlash 1.3s ease-out both;}
+.goku-touch-stage.transformando:after{content:"";position:absolute;inset:8% 12%;z-index:1;border:3px solid rgba(255,220,90,.9);border-radius:50%;opacity:0;pointer-events:none;animation:gokuEnergyRing 1.2s ease-out both;}
+@keyframes gokuPowerAura{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.28)}}
+@keyframes gokuPowerRise{0%{transform:translateY(8px) scale(.94);filter:brightness(1)}45%{transform:translateY(-8px) scale(1.06);filter:brightness(1.8)}100%{transform:translateY(0) scale(1);filter:brightness(1.18) drop-shadow(0 0 16px #ffc928)}}
+@keyframes gokuTransformFlash{0%{opacity:0;transform:scale(.35)}42%{opacity:1;transform:scale(1.15)}68%{opacity:.75;transform:scale(1.45)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes gokuEnergyRing{0%{opacity:0;transform:scale(.35)}35%{opacity:1}100%{opacity:0;transform:scale(1.55)}}
 .goku-touch-stage .goku-profile-aura{position:absolute;inset:12% 17% 10%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,rgba(56,218,255,.45),rgba(0,98,255,.18) 48%,transparent 73%);filter:blur(14px);animation:gokuAuraPulse 2.1s ease-in-out infinite}
 #gokuRetratoPrincipal{position:relative;z-index:2;display:block;width:100%;height:210px;max-width:300px;object-fit:contain;object-position:center bottom;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 5px 8px rgba(0,0,0,.75));animation:gokuIdleFloat 2.8s ease-in-out infinite}
 .goku-touch-hint{position:relative;z-index:3;margin-top:-2px;color:#9ceeff;font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 5px #001}
@@ -21,6 +32,7 @@ Los personajes se desplazan, buscan rivales y combaten automáticamente.
   <div id="gokuDialogo" class="goku-dialogue" role="status" aria-live="polite">¡Hola! Soy Goku. ¿Listo para entrenar?</div>
   <button id="gokuToque" class="goku-touch-stage" type="button" onclick="interactuarConGoku()" aria-label="Mostrar un diálogo de Goku">
     <span class="goku-profile-aura" aria-hidden="true"></span>
+    <span class="goku-transform-flash" aria-hidden="true"></span>
     <img id="gokuRetratoPrincipal" src="assets/characters/goku-base-animado.gif?v=1" alt="Goku, toca para hablar" />
     <span class="goku-touch-hint">✦ TOCA A GOKU ✦</span>
   </button>
@@ -184,8 +196,23 @@ console.error("Error guardando transformación de Goku:",error);
 renderizarTransformacionesGoku("No se pudo guardar; intenta otra vez");
 return;
 }
+// La selección ya quedó guardada. Mostramos la carga de energía antes
+// de cambiar el sprite para que el destello oculte el cambio de apariencia.
+const stage=document.getElementById("gokuToque");
+const formaAnterior=gokuActiveForm;
+if(stage && formaAnterior!==form){
+  stage.classList.add("transformando");
+  stage.setAttribute("aria-label","Goku está transformándose");
+  hablarComoGoku(form==="base"?"¡Regreso a mi forma base!":"¡Mi energía está aumentando!");
+  await new Promise(resolve=>setTimeout(resolve,620));
+}
 gokuActiveForm=form;
 renderizarTransformacionesGoku("Transformación guardada");
+if(stage && formaAnterior!==form){
+  await new Promise(resolve=>setTimeout(resolve,650));
+  stage.classList.remove("transformando");
+  stage.setAttribute("aria-label","Mostrar un diálogo de Goku");
+}
 hablarComoGoku(form==="base"?"Volvemos a la forma base.":form==="ssj"?"¡Esta es mi transformación Super Saiyajin!":"¡Este es el poder del Super Saiyajin 2!");
 }
 let tapConfirmados = 0;
